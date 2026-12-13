@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #FAF9F5;
+    --bg-surface: #F2EFE9;
+    --bg-card: #FFFFFF;
+    --ink-primary: #191817;
+    --ink-secondary: #57534E;
+    --ink-muted: #78716C;
+    --border-hairline: #E5E0D5;
+    --border-strong: #D1C9BA;
+    --accent-terracotta: #C96442;
+    --accent-terracotta-hover: #B25232;
+    --accent-terracotta-soft: #FDF2EE;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial-num {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hatched unknown score interval bar */
+.bg-hatched {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(120, 113, 108, 0.16) 0px,
+    rgba(120, 113, 108, 0.16) 4px,
+    rgba(120, 113, 108, 0.04) 4px,
+    rgba(120, 113, 108, 0.04) 8px
+  );
+}
+
+/* Custom range slider */
+input[type="range"].warm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #E5E0D5;
+  outline: none;
+}
+
+input[type="range"].warm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #C96442;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(25, 24, 23, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].warm-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].warm-slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #C96442;
+  outline-offset: 2px;
+}
+
+/* Thin subtle scrollbars for wide matrices */
+.thin-scroll::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: #F2EFE9;
+  border-radius: 4px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #CFC7B8;
+  border-radius: 4px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #A89F8F;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

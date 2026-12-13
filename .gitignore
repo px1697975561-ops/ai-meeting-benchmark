@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+benchmark-audio/simulated_weekly_meeting.wav
+benchmark-audio/results/
